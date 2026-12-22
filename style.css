@@ -8,13 +8,15 @@
 
 :root {
   --bg: #070a0f;
-  --panel-bg: rgba(12, 18, 28, 0.82);
-  --border: rgba(0, 229, 255, 0.25);
-  --accent: #00e5ff;
+  --panel-bg: rgba(14, 12, 10, 0.86);
+  --border: rgba(212, 168, 75, 0.45);
+  --gold: #f0c36d;
+  --gold-deep: #9c6e24;
+  --accent: #00d9ff;
   --accent-hot: #ff3b5c;
   --accent-good: #2dff8a;
-  --text: #eef6ff;
-  --muted: #7f93ad;
+  --text: #f4efe6;
+  --muted: #a69c8a;
 }
 
 html,
@@ -200,4 +202,169 @@ body {
 
 .btn:active {
   transform: translateY(1px);
+}
+
+/* Dark Steampunk Main Menu */
+.menu-overlay {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 217, 255, 0.12), transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(156, 110, 36, 0.14), rgba(5, 6, 9, 0.92) 70%);
+  overflow: hidden;
+}
+
+.gear-bg {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(212, 168, 75, 0.22);
+  box-shadow: inset 0 0 40px rgba(212, 168, 75, 0.08), 0 0 30px rgba(0, 217, 255, 0.08);
+  pointer-events: none;
+}
+
+.gear-bg::before,
+.gear-bg::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 217, 255, 0.18);
+}
+
+.gear-bg::after {
+  inset: 34%;
+  border: 3px double rgba(240, 195, 109, 0.25);
+}
+
+.gear-left {
+  width: 340px;
+  height: 340px;
+  top: -90px;
+  left: -90px;
+  animation: spinSlow 28s linear infinite;
+}
+
+.gear-right {
+  width: 420px;
+  height: 420px;
+  bottom: -130px;
+  right: -120px;
+  animation: spinSlow 36s linear infinite reverse;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.steampunk-panel {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 44px 34px 40px;
+  background:
+    linear-gradient(160deg, rgba(28, 22, 15, 0.92), rgba(9, 13, 20, 0.94));
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 4px rgba(10, 8, 6, 0.7),
+    0 0 0 5px rgba(0, 217, 255, 0.22),
+    0 24px 70px rgba(0, 0, 0, 0.75),
+    0 0 45px rgba(0, 217, 255, 0.14);
+}
+
+.rivet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe6a8, #8c621c);
+  border: 1px solid #3a2709;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.rivet.tl { top: 14px; left: 14px; }
+.rivet.tr { top: 14px; right: 14px; }
+.rivet.bl { bottom: 14px; left: 14px; }
+.rivet.br { bottom: 14px; right: 14px; }
+
+.steampunk-panel .badge {
+  color: var(--gold);
+  border-color: rgba(240, 195, 109, 0.45);
+  background: rgba(156, 110, 36, 0.14);
+  letter-spacing: 0.24em;
+}
+
+.menu-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 14px;
+  line-height: 1.05;
+}
+
+.title-gold {
+  font-size: clamp(36px, 7vw, 54px);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  background: linear-gradient(180deg, #fff1c1 0%, #f0c36d 52%, #a87424 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(240, 195, 109, 0.35));
+}
+
+.title-neon {
+  font-size: clamp(24px, 4.8vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #dffbff;
+  text-shadow:
+    0 0 10px rgba(0, 217, 255, 0.9),
+    0 0 24px rgba(0, 217, 255, 0.55),
+    0 0 42px rgba(0, 153, 255, 0.35);
+}
+
+.divider {
+  width: 68%;
+  height: 1px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--accent), var(--gold), transparent);
+  opacity: 0.75;
+}
+
+.play-btn {
+  position: relative;
+  overflow: hidden;
+  min-width: 210px;
+  padding: 15px 46px;
+  font-size: 17px;
+  letter-spacing: 0.26em;
+  color: #06131c;
+  background: linear-gradient(135deg, #ffe29f 0%, #f0c36d 42%, #00d9ff 100%);
+  border: 1px solid rgba(255, 240, 198, 0.8);
+  box-shadow:
+    0 0 22px rgba(0, 217, 255, 0.65),
+    0 0 40px rgba(240, 195, 109, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  animation: pulsePlay 2.2s ease-in-out infinite;
+}
+
+.play-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.1);
+  box-shadow:
+    0 0 32px rgba(0, 217, 255, 0.9),
+    0 0 54px rgba(240, 195, 109, 0.5);
+}
+
+@keyframes pulsePlay {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(0, 217, 255, 0.55),
+      0 0 34px rgba(240, 195, 109, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 34px rgba(0, 217, 255, 0.9),
+      0 0 52px rgba(240, 195, 109, 0.5);
+  }
 }
