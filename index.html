@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KINETIC — Tachometer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas" aria-label="Kinetic Tachometer Game"></canvas>
+
+  <!-- Minimal top HUD shown during play -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-item">
+      <span class="label">SCORE</span>
+      <span id="scoreVal" class="value">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="label">GEAR</span>
+      <span id="gearVal" class="value">1</span>
+    </div>
+    <div class="hud-item">
+      <span class="label">STREAK</span>
+      <span id="streakVal" class="value">x1</span>
+    </div>
+    <div class="hud-item lives">
+      <span class="label">INTEGRITY</span>
+      <div id="livesDots" class="dots">
+        <span class="dot active"></span>
+        <span class="dot active"></span>
+        <span class="dot active"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start / Title Overlay -->
+  <div id="startOverlay" class="overlay">
+    <div class="panel">
+      <div class="badge">RPM TIMING</div>
+      <h1>KINETIC</h1>
+      <p class="subtitle">Hit <strong>SPACE</strong>, <strong>CLICK</strong>, or <strong>TAP</strong> when the needle enters the glowing shift zone.</p>
+      <button id="startBtn" class="btn">IGNITION</button>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div class="panel">
+      <div class="badge danger">ENGINE BLOWN</div>
+      <h1>REDLINE</h1>
+      <div class="stats">
+        <div>
+          <span class="label">FINAL SCORE</span>
+          <span id="finalScore" class="stat-val">0</span>
+        </div>
+        <div>
+          <span class="label">BEST</span>
+          <span id="bestScore" class="stat-val">0</span>
+        </div>
+        <div>
+          <span class="label">MAX GEAR</span>
+          <span id="maxGear" class="stat-val">1</span>
+        </div>
+      </div>
+      <button id="restartBtn" class="btn">RESTART</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
